@@ -91,7 +91,7 @@ S = "${UNPACKDIR}"
 
 B = "${WORKDIR}/genimage-${PN}"
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = True
 
 DEPENDS += "genimage-native"
 
@@ -200,7 +200,7 @@ fakeroot do_genimage () {
 }
 do_genimage[depends] += "virtual/fakeroot-native:do_populate_sysroot"
 do_genimage[prefuncs] += "do_genimage_preprocess"
-SSTATE_SKIP_CREATION:task-genimage = '1'
+SSTATE_SKIP_CREATION:task-genimage = True
 
 addtask genimage after do_configure
 
@@ -218,8 +218,8 @@ do_deploy () {
 
 addtask deploy after do_genimage before do_build
 
-do_patch[noexec] = "1"
-do_compile[noexec] = "1"
-do_install[noexec] = "1"
+do_patch[noexec] = True
+do_compile[noexec] = True
+do_install[noexec] = True
 deltask do_populate_sysroot
 
